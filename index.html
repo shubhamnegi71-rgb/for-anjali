@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anjali❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #fdfbfb, #ebedee);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 2;
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.screen { display: none; }
+.active { display: block; }
+
+.btn {
+  display: block;
+  margin: 12px 0;
+  padding: 12px;
+  background: black;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.name { color: #ff4d6d; }
+
+#text {
+  color: #555;
+  line-height: 1.6;
+  min-height: 90px;
+}
+
+.signature {
+  margin-top: 15px;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Hearts background */
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -10px;
+  color: rgba(255, 0, 100, 0.25);
+  font-size: 14px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+  <!-- Screen 1 -->
+  <div id="screen1" class="screen active">
+    <h2>Hey Anjali❤️…</h2>
+    <p>I wanted to say something…</p>
+    <button class="btn" onclick="goToMain()">Tap to read</button>
+    <button class="btn" onclick="goToIgnore()">Ignore</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div id="screen2" class="screen">
+    <h3>Just one small thing…🥺</h3>
+    <p>I’ll keep it simple, no pressure.</p>
+    <button class="btn" onclick="goToMain()">Tap to read</button>
+  </div>
+
+  <!-- Main -->
+  <div id="mainContent" class="screen">
+    <h2>Hey <span class="name">Anjali❤️</span>...</h2>
+    <p id="text"></p>
+
+    <div class="signature">— Shubham</div>
+
+    <button class="btn" onclick="openWhatsApp()">Talk to me 🙂</button>
+    <button class="btn" onclick="goToEnd()">No worries… take care 🙂</button>
+  </div>
+
+  <!-- Final Goodbye Page (NO HEARTS HERE) -->
+  <div id="endScreen" class="screen">
+    <h2>Take care, Anjali❤️</h2>
+    <p style="color:#555;">
+      I just wanted to say this once properly.  
+      I truly wish you happiness, peace, and all the good things in life.  
+      No hard feelings, just good wishes from my side.
+    </p>
+
+    <button class="btn" onclick="closeSite()">Bye</button>
+  </div>
+
+</div>
+
+<script>
+// Navigation
+function goToIgnore() {
+  switchScreen("screen1", "screen2");
+}
+
+function goToMain() {
+  switchScreen("screen1", "mainContent");
+  switchScreen("screen2", "mainContent");
+  typing();
+}
+
+function goToEnd() {
+  switchScreen("mainContent", "endScreen");
+  document.getElementById("hearts").style.display = "none"; // remove hearts on final page
+}
+
+function switchScreen(from, to) {
+  document.getElementById(from).classList.remove("active");
+  document.getElementById(to).classList.add("active");
+}
+
+// WhatsApp
+function openWhatsApp() {
+  window.location.href = "https://wa.me/918287337123";
+}
+
+// Close
+function closeSite() {
+  window.open('', '_self');
+  window.close();
+}
+
+// Typing
+const message = "Hey, I’ve been thinking a lot and I just want to sincerely say sorry for everything—I know I made mistakes, and I truly regret hurting you or making things uncomfortable, even if that was never my intention. What we had meant more to me than I was able to show, and losing you has made me realize how deeply I value you and everything we shared. I wish I could go back and fix things, but all I can do now is be honest and take responsibility for where I went wrong. I’m not trying to pressure you or force anything—I respect your feelings completely—but if there’s even a small chance you’d be open to talking or giving us one more chance, it would mean a lot to me, and I would genuinely try to be better this time. No matter what you decide, I just want you to know that I love you forever, and I’m truly sorry..";
+
+let i = 0;
+function typing() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typing, 35);
+  }
+}
+
+// Hearts generator
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 10) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
